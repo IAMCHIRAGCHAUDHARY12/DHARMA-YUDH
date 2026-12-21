@@ -31,7 +31,7 @@ const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()
 const ROSTER = ['ram', 'lakshman', 'hanuman', 'angad', 'sugriva', 'vibhishan', 'garuda',
   'ravana', 'meghnad', 'kumbhakarna', 'ahiravan', 'atikaya', 'akshayakumara', 'maricha'];
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
-const GAME_FILE = path.join(__dirname, 'public', 'index.html');
+const GAME_FILE = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public', 'index.html') : path.join(__dirname, 'index.html');
 
 /* ---------- static hosting: only the game page and /healthz ---------- */
 let cache = { mtime: 0, raw: null, gz: null };
