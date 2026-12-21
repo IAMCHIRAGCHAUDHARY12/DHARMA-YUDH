@@ -31,7 +31,9 @@ const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()
 const ROSTER = ['ram', 'lakshman', 'hanuman', 'angad', 'sugriva', 'vibhishan', 'garuda',
   'ravana', 'meghnad', 'kumbhakarna', 'ahiravan', 'atikaya', 'akshayakumara', 'maricha'];
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L
-const GAME_FILE = fs.existsSync(path.join(__dirname, 'public', 'index.html')) ? path.join(__dirname, 'public', 'index.html') : path.join(__dirname, 'index.html');
+const pickFile = (name) => [path.join(__dirname, 'public', name), path.join(__dirname, name)].find(p => fs.existsSync(p)) || path.join(__dirname, 'public', name);
+const GAME_FILE = pickFile('index.html'); // works whether index.html is in public/ or the repo root
+const POWER_FILE = pickFile('power.js');
 
 /* ---------- static hosting: only the game page and /healthz ---------- */
 let cache = { mtime: 0, raw: null, gz: null };
@@ -47,6 +49,13 @@ const httpServer = http.createServer((req, res) => {
   const url = (req.url || '/').split('?')[0];
   if (url === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end('ok'); return; }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end(); return; }
+  if (url === '/power.js') { // character power table, editable without touching the big game file
+    fs.readFile(POWER_FILE, (e, d) => {
+      if (e) { res.writeHead(200, { 'Content-Type': 'application/javascript' }); res.end('/* no power.js */'); return; }
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }); res.end(d);
+    });
+    return;
+  }
   if (url === '/' || url === '/index.html') {
     try {
       const g = loadGame();

@@ -81,6 +81,7 @@ button.main{background:linear-gradient(#ffb74d,#e8761a);color:#2a1204;border-col
 <div id="tc" aria-label="Touch controls"></div>
 <div id="leg"></div>
 </div>
+<script src="power.js"></script>
 <script>
 var cv=document.getElementById('cv'),x=cv.getContext('2d'),ov=document.getElementById('ov'),W=1280,H=520,GY=460;
 var K={},T=0,dt=0,last=0,F=[],PR=[],PT=[],R={w:[0,0],n:1,go:false,msg:'',t:0},shake=0,mode=1,sel=[],mute=0,AC;
@@ -545,6 +546,12 @@ function netInit(){var s=null;try{s=JSON.parse(sessionStorage.getItem('dy_room')
  var q='',sv='';try{var u=new URLSearchParams(location.search);q=(u.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);sv=u.get('server')||''}catch(e){}
  if(sv)NET.url=sv;if(q.length==5)onlineScreen(q)}
 
+
+// ---- power table override (power.js) ----
+(function(){var O=window.POWER;if(!O)return;function num(v){return typeof v=='number'&&isFinite(v)&&v>=0}
+ for(var k in O){var c=CH[k],o=O[k];if(!c||!o)continue;
+ if(num(o.hp))c.hpm=o.hp;if(num(o.dmg))c.dm=o.dmg;if(num(o.def)&&o.def>0)c.df=o.def;if(num(o.spd)&&o.spd>0)c.sp=o.spd;
+ if(o.powers)o.powers.forEach(function(p,i){if(p&&c.s[i]){if(num(p.cost))c.s[i].c=p.cost;if(num(p.dmg))c.s[i].d=p.dmg}})}})();
 menu();requestAnimationFrame(loop);netInit();
 </script>
 </body>
