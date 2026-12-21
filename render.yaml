@@ -1,0 +1,14 @@
+# Render "Blueprint": New + > Blueprint, point it at your repo. Free plan supports WebSockets.
+services:
+  - type: web
+    name: dharma-yuddh
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: RECONNECT_GRACE_MS
+        value: "30000"
