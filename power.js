@@ -75,3 +75,20 @@ window.POWER = (function () {
   for (var o in OVERRIDE) { out[o] = out[o] || {}; for (var f in OVERRIDE[o]) out[o][f] = OVERRIDE[o][f]; }
   return out;
 })();
+
+// ==================================================================
+//  FIGHT SPACING  (how close fighters must stand to hit each other)
+// ==================================================================
+//  Numbers are pixels between the two fighters' centres. Remove the // at the start of a line to use it.
+//  punch / kick  = how far each melee hit reaches      (longer = can hit from further away)
+//  body          = the closest two fighters can stand  (bigger = more space between them)
+//  knock         = how far a hit pushes the victim back
+//  dash / tp / ai = reach of dash attacks, teleport landing gap, and the computer's "close range" distance
+//  Keep punch and kick LARGER than body, or nobody can hit anybody.
+//  Game defaults:  punch 135, kick 165, body 100, knock 30, dash 112, tp 112, ai 130
+window.RANGE_TUNE = {
+  // punch: 135,
+  // kick: 165,
+  // body: 100,
+  // knock: 30,
+};
