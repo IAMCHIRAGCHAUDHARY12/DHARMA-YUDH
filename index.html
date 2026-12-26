@@ -96,6 +96,25 @@ body.fs #br,body.fs #bb,body.fs #bs,body.fs #mb,body.fs #gfxb{display:none}
 body.fs #tc.on{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));z-index:20;grid-template-columns:repeat(3,62px) 1fr repeat(3,62px);gap:8px;pointer-events:none}
 body.fs #tc button{pointer-events:auto;width:62px;height:62px;min-height:0;padding:0;border-radius:50%;opacity:.6;font-size:13px}
 body.fs #tc button.on2{opacity:1;transform:scale(1.08)}
+body.fs #tc.on{display:block;height:176px}
+body.fs #tc button{position:absolute;width:56px;height:56px;border:2px solid var(--gold);font-size:12px}
+body.fs #tc .gap{display:none}
+body.fs #tc.on::before{content:"";position:absolute;left:-6px;bottom:-6px;width:180px;height:180px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+body.fs #tc button:nth-child(-n+3),body.fs #tc button:nth-child(8){font-size:18px}
+body.fs #tc button:nth-child(7),body.fs #tc button:nth-child(12),body.fs #tc button:nth-child(13),body.fs #tc button:nth-child(14){background:linear-gradient(#7a2a8a,#2a0a3a)}
+body.fs #tc > :nth-child(1){left:0;bottom:56px}
+body.fs #tc > :nth-child(2){left:112px;bottom:56px}
+body.fs #tc > :nth-child(3){left:56px;bottom:112px}
+body.fs #tc > :nth-child(8){left:56px;bottom:0}
+body.fs #tc > :nth-child(5){right:112px;bottom:56px}
+body.fs #tc > :nth-child(6){right:56px;bottom:0}
+body.fs #tc > :nth-child(9){right:0;bottom:56px}
+body.fs #tc > :nth-child(14){right:56px;bottom:112px}
+body.fs #tc > :nth-child(7){right:178px;bottom:0}
+body.fs #tc > :nth-child(12){right:174px;bottom:60px}
+body.fs #tc > :nth-child(13){right:136px;bottom:120px}
+#go{position:fixed;inset:0;z-index:60;background:#080b26;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#go button{font-size:22px;padding:16px 44px}
 </style>
 </head>
 <body>
@@ -596,6 +615,7 @@ function fsSet(on){document.body.classList.toggle('fs',on);var d=document,e=d.do
  $('rfs').onclick=function(){fsSet(true)};$('rup').onclick=function(){document.body.classList.add('upright')};
  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)fsSet(false)});
  ov.addEventListener('click',function(e){var t=e.target.closest('button'),a=t&&t.dataset.a;if(TOUCH&&(a=='fight'||a=='lvl'||a=='nready'||a=='again'))fsSet(true)},true);
+ if(TOUCH){var g=document.createElement('div');g.id='go';g.innerHTML='<h2>DHARMA YUDDH</h2><button class="main">Tap to play</button><p>Opens in full screen</p>';document.body.appendChild(g);g.onclick=function(){fsSet(true);g.remove()}}
  var u=updTC;updTC=function(on){u(on);document.body.classList.toggle('play',!!on)}})();
 var NET={on:0,mp:0,host:0,me:0,ws:null,code:'',tok:'',room:null,url:'',scr:'',down:0,pdown:0,hold:0,mi:0,over:0,endInfo:0,sn:0,acc:0,ar:0,arCur:-1,ev:[],rb:0,reb:0,lb:0,pe:0,lastIn:0,pend:null,rtt:-1,rx:0,rt:0,notice:''};
 var NETK=['l','r','u','p','k','b','s1','s2','s3','s4','x'];
