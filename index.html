@@ -499,7 +499,7 @@ function updTC(on){var t=document.getElementById('tc'),touch=matchMedia('(pointe
 function $(i){return document.getElementById(i)}
 var vsI,vsO,FS=0;
 function clr(){clearInterval(vsI);clearTimeout(vsO)}
-function menu(){if(NET.on)netLeave();NET.mp=0;NET.scr='';$('nb').style.display='none';netBtns(0);F=[];PR=[];paused=0;mode=1;cb.style.display='none';updTC(0);setSize();mkbg(AR==ARS.length?0:AR);show('<div class="tt">'+LOTUS+'<h1>DHARMA YUDDH</h1><div class="sub">A Ramayana Fighting Game</div><div class="dv"></div><div class="mm"><button class="mbtn big main" data-a="play">'+ico('bow')+'<span>Play</span></button><button class="mbtn" data-a="chr">'+ico('helm')+'<span>Character Select</span></button><button class="mbtn" data-a="arena">'+ico('temple')+'<span>Arena Select</span></button><button class="mbtn" data-a="how">'+ico('scroll')+'<span>How to Play</span></button><button class="mbtn" data-a="set">'+ico('yantra')+'<span>Settings</span></button><button class="mbtn" data-a="m2">'+ico('swords')+'<span>Two Players</span></button><button class="mbtn big" data-a="onl">'+ico('globe')+'<span>Online Multiplayer</span></button></div><p class="info">Arena: '+ARS[AR==ARS.length?0:AR].n+(AR==ARS.length?' (random)':'')+' &middot; Difficulty: '+DKN[DK]+'</p></div>',1)}
+function menu(){lvEnd();if(NET.on)netLeave();NET.mp=0;NET.scr='';$('nb').style.display='none';netBtns(0);F=[];PR=[];paused=0;mode=1;cb.style.display='none';updTC(0);setSize();mkbg(AR==ARS.length?0:AR);show('<div class="tt">'+LOTUS+'<h1>DHARMA YUDDH</h1><div class="sub">A Ramayana Fighting Game</div><div class="dv"></div><div class="mm"><button class="mbtn big main" data-a="play">'+ico('bow')+'<span>Play</span></button><button class="mbtn" data-a="lv">'+ico('swords')+'<span>Level Mode</span></button><button class="mbtn" data-a="chr">'+ico('helm')+'<span>Character Select</span></button><button class="mbtn" data-a="arena">'+ico('temple')+'<span>Arena Select</span></button><button class="mbtn" data-a="how">'+ico('scroll')+'<span>How to Play</span></button><button class="mbtn" data-a="set">'+ico('yantra')+'<span>Settings</span></button><button class="mbtn" data-a="m2">'+ico('swords')+'<span>Two Players</span></button><button class="mbtn big" data-a="onl">'+ico('globe')+'<span>Online Multiplayer</span></button></div><p class="info">Arena: '+ARS[AR==ARS.length?0:AR].n+(AR==ARS.length?' (random)':'')+' &middot; Difficulty: '+DKN[DK]+'</p></div>',1)}
 function factionScreen(){mode=1;sel=[];show('<h2>Choose your faction</h2><div class="row"><button class="fac fd" data-a="fac" data-t="D"><img src="'+FACE.ram+'" alt=""><h2>TEAM RAM JI</h2><div>THE FORCES OF DHARMA</div></button><button class="fac fl" data-a="fac" data-t="L"><img src="'+FACE.ravana+'" alt=""><h2>TEAM RAVANA</h2><div>THE FORCES OF LANKA</div></button></div><button data-a="menu">Back</button>')}
 function bars(c){return [['HP',c.hpm,'#58c25a'],['ATK',c.dm,'#e0463a'],['DEF',c.df,'#4aa8ff'],['SPD',c.sp,'#ffd84a']].map(function(r){return '<div class="st"><em>'+r[0]+'</em><div class="bar"><i style="width:'+Math.min(100,(r[1]||1)*55)+'%;background:'+r[2]+'"></i></div></div>'}).join('')}
 function charScreen(t){FS=t;mode=1;sel=[];var h='<h2>'+TN[t]+': choose your warrior</h2><div class="row">';
@@ -520,8 +520,9 @@ function pickMode(m){mode=m;sel=[];choose()}
 function choose(){var who=sel.length?'Player 2':'Player 1',h='<h2>'+who+': choose your fighter</h2><div class="row">';
  Object.keys(CH).forEach(function(k){var c=CH[k];h+='<button class="cc" data-a="pick" data-k="'+k+'"><img src="'+FACE[k]+'" alt=""><b>'+c.n+'</b></button>'});show(h+'</div>')}
 function choose2(){if(sel.length==1)choose();else start()}
-function start(){NET.mp=0;netBtns(0);$('nb').style.display='none';clr();setSize();mkbg(AR==ARS.length?Math.floor(Math.random()*ARS.length):AR);F=[mk(sel[0],0,0),mk(sel[1],1,mode==1)];R={w:[0,0],n:1,go:false,msg:'',t:0};paused=0;cb.style.display='flex';document.getElementById('bp').textContent='Pause';hide();updTC(1);round();leg();window.focus()}
+function start(){NET.mp=0;netBtns(0);$('nb').style.display='none';clr();setSize();mkbg(AR==ARS.length?Math.floor(Math.random()*ARS.length):AR);F=[mk(sel[0],0,0),mk(sel[1],1,mode==1)];lvApply();R={w:[0,0],n:1,go:false,msg:'',t:0};paused=0;cb.style.display='flex';document.getElementById('bp').textContent='Pause';hide();updTC(1);round();leg();window.focus()}
 function endScreen(){if(NET.mp){netHostEnd();return}var w=R.win,won=mode==2||!w.ai;
+ if(LV){sfx(won?880:150,.5,'sine',.12);lvResult(won);return}
  if(mode==1){sfx(won?880:150,.5,won?'sine':'sawtooth',.12);setTimeout(function(){sfx(won?1175:110,.6,won?'sine':'sawtooth',.12)},300)}
  show('<h2>'+(mode==2?w.c.n+' wins!':won?'VICTORY! '+w.c.n+' wins':'DEFEAT: '+w.c.n+' wins')+'</h2><p>'+(mode==2?'Well fought!':won?'Dharma prevails!':'The computer won this time.')+'</p><div class="ad">Ad space (between matches)</div><div class="row"><button class="main" data-a="again">Rematch</button>'+(mode==1?'<button data-a="newopp">New Opponent</button><button data-a="chr">Change Character</button><button data-a="play">Change Faction</button>':'<button data-a="menu">Change fighters</button>')+'<button data-a="menu">Main Menu</button></div>')}
 function leg(){var a=F[0].c.s,t='Player 1: A/D move, W jump, H dash, J punch, K kick, L block, U / I / O = '+a.slice(0,3).map(function(s){return s.n+' ('+s.c+')'}).join(', ')+', E = Ultimate: '+a[3].n+' (100).';t+=' P or Esc = pause.';if(mode==2)t+=' Player 2: arrow keys (down = dash), . punch, / kick, , block, ; \' Enter = powers, ] = ultimate.';$('leg').textContent=t}
@@ -535,7 +536,7 @@ function stopM(){if(!F.length)return;paused=1;show('<h2>Match stopped</h2><div c
 document.getElementById('bp').onclick=function(){pause()};document.getElementById('br').onclick=function(){start()};document.getElementById('bb').onclick=goBack;document.getElementById('bs').onclick=stopM;document.getElementById('bm').onclick=function(){if(NET.mp&&!NET.over&&!confirm('Leave the online match? This ends the game for both players.'))return;menu()};
 document.getElementById('mb').onclick=function(){mute=!mute;this.textContent=mute?'Sound off':'Sound on'};
 ov.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;A();var a=b.dataset.a;if(netClick(b,a))return;
- if(a=='play')factionScreen();else if(a=='fac')charScreen(b.dataset.t);else if(a=='chr')FS?charScreen(FS):factionScreen();
+ if(a=='lv')lvHeroes();else if(a=='lvr'){lvShuffle(b.dataset.k);lvList(b.dataset.k)}else if(a=='lvh'||a=='lvs')lvList(b.dataset.k);else if(a=='lvl')lvStart(b.dataset.k,+b.dataset.i);else if(a=='play')factionScreen();else if(a=='fac')charScreen(b.dataset.t);else if(a=='chr')FS?charScreen(FS):factionScreen();
  else if(a=='sel')selChar(b.dataset.k);else if(a=='go'){if(sel.length)vsScreen()}
  else if(a=='fight'){clr();if(sel.length<2)sel[1]=pickOpp();start()}
  else if(a=='newopp'){sel=[sel[0]];vsScreen()}
@@ -548,6 +549,26 @@ ov.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
 // Host-authoritative: the HOST browser runs the normal game simulation (step/upd/hurt/...).
 // The GUEST sends only its key state; the host streams ~30 snapshots/s that the guest draws with the
 // normal drawing code. A small WebSocket server (server.js) manages rooms and relays messages.
+// ---- level mode: 13 levels, a different enemy every time, each stronger and smarter; a win unlocks the next ----
+var LV=null,LVN=13;
+function lvGet(){try{return Math.max(0,Math.min(LVN-1,+localStorage.getItem('dy_lv')||0))}catch(e){return LV&&LV.max||0}}
+function lvSet(v){if(v>lvGet()){try{localStorage.setItem('dy_lv',Math.min(LVN-1,v))}catch(e){}}}
+// random order, weighted by power: nobody repeats, strong fighters tend to come late
+var LVR={};
+function lvPower(k){var c=CH[k];return (c.hpm||1)*(c.dm||1)*(c.df||1)*Math.sqrt(c.sp||1)}
+function lvShuffle(hero){var sc={};Object.keys(CH).forEach(function(k){sc[k]=lvPower(k)*(.8+Math.random()*.4)});
+ var a=Object.keys(CH).filter(function(k){return k!=hero}).sort(function(p,q){return sc[p]-sc[q]});LVR[hero]=a;try{localStorage.setItem('dy_ld_'+hero,a.join())}catch(e){}return a}
+function lvFoe(hero,i){var a=LVR[hero];if(!a){try{a=(localStorage.getItem('dy_ld_'+hero)||'').split(',')}catch(e){a=[]}
+ if(a.length!=LVN||!a.every(function(k){return k!=hero&&CH[k]}))a=lvShuffle(hero);LVR[hero]=a}return a[i]}
+function lvEnd(){if(LV){DK=LV.dk;LV=null}}
+function lvHeroes(){lvEnd();var h='<h2>Level mode: choose your hero</h2><div class="row">';Object.keys(CH).forEach(function(k){h+='<button class="cc" data-a="lvh" data-k="'+k+'"><img src="'+FACE[k]+'" alt=""><b>'+CH[k].n+'</b></button>'});show(h+'</div><button data-a="menu">Back</button>')}
+function lvList(hero){var max=lvGet(),h='<h2>Choose a level</h2><div class="row">';for(var i=0;i<LVN;i++){var open=i<=max;h+='<button class="cc'+(i==max?' on':'')+'" style="width:150px'+(open?'':';opacity:.4')+'" data-a="lvl" data-k="'+hero+'" data-i="'+i+'"'+(open?'':' disabled')+'><b>Level '+(i+1)+'</b><br>'+(open?CH[lvFoe(hero,i)].n:'Locked')+'</button>'}show(h+'</div><button data-a="lvr" data-k="'+hero+'">Shuffle enemies</button><button data-a="lv">Change hero</button><button data-a="menu">Main Menu</button>')}
+function lvStart(hero,i){var dk=LV?LV.dk:DK;LV={i:i,hero:hero,dk:dk};mode=1;sel=[hero,lvFoe(hero,i)];start()}
+function lvApply(){if(!LV)return;var i=LV.i,c=CH[sel[1]],p=i*9/(LVN-1);
+ DFS.lv={r:1.9-p*.165,b:.35+p*.14,sp:.5+p*.125,ag:.7+p*.09,dg:p*.075};DK='lv';
+ F[1].c=Object.assign({},c,{n:c.n+' Lv'+(i+1),hpm:(c.hpm||1)*(.8+p*.09),dm:(c.dm||1)*(.7+p*.075),df:(c.df||1)*(.9+p*.03)});mkbg(i%ARS.length)}
+function lvResult(won){var i=LV.i,last=i==LVN-1;if(won)lvSet(i+1);
+ show('<h2>'+(won?(last?'You cleared all levels!':'Level '+(i+1)+' cleared!'):'Level '+(i+1)+' failed')+'</h2><p>'+(won?(last?'Dharma prevails!':'Next enemy: '+CH[lvFoe(LV.hero,i+1)].n):'Try again.')+'</p><div class="ad">Ad space (between matches)</div><div class="row">'+(won&&!last?'<button class="main" data-a="lvl" data-k="'+LV.hero+'" data-i="'+(i+1)+'">Next level</button>':'')+'<button data-a="again">'+(won?'Replay':'Retry')+'</button><button data-a="lvs" data-k="'+LV.hero+'">Levels</button><button data-a="menu">Main Menu</button></div>')}
 var NET={on:0,mp:0,host:0,me:0,ws:null,code:'',tok:'',room:null,url:'',scr:'',down:0,pdown:0,hold:0,mi:0,over:0,endInfo:0,sn:0,acc:0,ar:0,arCur:-1,ev:[],rb:0,reb:0,lb:0,pe:0,lastIn:0,pend:null,rtt:-1,rx:0,rt:0,notice:''};
 var NETK=['l','r','u','p','k','b','s1','s2','s3','s4','x'];
 IC.globe='<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c-5 5-5 19 0 24M16 4c5 5 5 19 0 24"/>';
